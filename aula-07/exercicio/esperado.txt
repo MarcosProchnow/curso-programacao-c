@@ -1,0 +1,3 @@
+Nome: Ana
+Curso: Programação em C
+Meta: criar meu primeiro sistema
