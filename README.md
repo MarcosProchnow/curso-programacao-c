@@ -35,5 +35,36 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 15 | [Testes automáticos e Git](aula-15/README.md) |
 | 16 | [Exercício 02: conversor de unidades](aula-16/README.md) |
 | 17 | [Exercício 03: conta do restaurante](aula-17/README.md) |
+| 18 | [Condições com if e else](aula-18/README.md) |
+| 19 | [Operadores lógicos e curto circuito](aula-19/README.md) |
+| 20 | [switch para menus](aula-20/README.md) |
+| 21 | [Repetição com while](aula-21/README.md) |
+| 22 | [do while e validação de entrada](aula-22/README.md) |
+| 23 | [for e laços aninhados](aula-23/README.md) |
+| 24 | [break, continue e acompanhamento no depurador](aula-24/README.md) |
+| 25 | [Branches: experimentar sem quebrar o que funciona](aula-25/README.md) |
+| 26 | [Números aleatórios com rand e srand](aula-26/README.md) |
+| 27 | [Exercício 04: calculadora com menu](aula-27/README.md) |
+| 28 | [Exercício 05: jogo de adivinhação](aula-28/README.md) |
+| 29 | [Por que dividir em funções](aula-29/README.md) |
+| 30 | [Parâmetros e retorno](aula-30/README.md) |
+| 31 | [Escopo, tempo de vida local e static](aula-31/README.md) |
+| 32 | [Pilha de chamadas no depurador](aula-32/README.md) |
+| 33 | [Testes com assert](aula-33/README.md) |
+| 34 | [Pré-processador: include e define](aula-34/README.md) |
+| 35 | [Aprofundamento: macros com parâmetros](aula-35/README.md) |
+| 36 | [Exercício 06: biblioteca de funções numéricas](aula-36/README.md) |
+| 37 | [Exercício 07: validador de datas](aula-37/README.md) |
+| 38 | [Vetores e índices](aula-38/README.md) |
+| 39 | [Acesso fora dos limites e AddressSanitizer](aula-39/README.md) |
+| 40 | [Vetores como parâmetros](aula-40/README.md) |
+| 41 | [Matrizes](aula-41/README.md) |
+| 42 | [Strings e o terminador nulo](aula-42/README.md) |
+| 43 | [Ler texto com tamanho controlado](aula-43/README.md) |
+| 44 | [Converter texto em número com strtol](aula-44/README.md) |
+| 45 | [Funções de string e comparação](aula-45/README.md) |
+| 46 | [Exercício 08: estatísticas de notas](aula-46/README.md) |
+| 47 | [Exercício 09: jogo da velha](aula-47/README.md) |
+| 48 | [Exercício 10: analisador de texto](aula-48/README.md) |
 
 As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.
