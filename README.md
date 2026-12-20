@@ -66,5 +66,16 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 46 | [Exercício 08: estatísticas de notas](aula-46/README.md) |
 | 47 | [Exercício 09: jogo da velha](aula-47/README.md) |
 | 48 | [Exercício 10: analisador de texto](aula-48/README.md) |
+| 49 | [struct](aula-49/README.md) |
+| 50 | [enum e typedef](aula-50/README.md) |
+| 51 | [Coleções de registros](aula-51/README.md) |
+| 52 | [Arquivos de texto: abrir, escrever, ler e fechar](aula-52/README.md) |
+| 53 | [Erros de leitura e escrita](aula-53/README.md) |
+| 54 | [Aprofundamento: arquivos binários](aula-54/README.md) |
+| 55 | [Separar em .h e .c](aula-55/README.md) |
+| 56 | [Makefile e compilação separada](aula-56/README.md) |
+| 57 | [.gitignore, restaurar e reverter](aula-57/README.md) |
+| 58 | [Exercício 11: agenda de contatos persistente](aula-58/README.md) |
+| 59 | [Exercício 12: controle de estoque em módulos](aula-59/README.md) |
 
 As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.
