@@ -107,5 +107,16 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 87 | [Vetor ou lista: como escolher](aula-87/README.md) |
 | 88 | [Exercício 17: desfazer e refazer](aula-88/README.md) |
 | 89 | [Exercício 18: simulador de atendimento](aula-89/README.md) |
+| 90 | [Árvores, árvores binárias e percursos](aula-90/README.md) |
+| 91 | [Árvores gerais com lista de filhos](aula-91/README.md) |
+| 92 | [Árvore binária de busca: inserir e buscar](aula-92/README.md) |
+| 93 | [Árvore binária de busca: remover e liberar](aula-93/README.md) |
+| 94 | [Desbalanceamento das árvores de busca](aula-94/README.md) |
+| 95 | [Heap e fila de prioridade](aula-95/README.md) |
+| 96 | [Tabela hash com encadeamento](aula-96/README.md) |
+| 97 | [Escolher a estrutura certa](aula-97/README.md) |
+| 98 | [Exercício 19: Árvore de pastas](aula-98/README.md) |
+| 99 | [Exercício 20: Triagem por prioridade](aula-99/README.md) |
+| 100 | [Exercício 21: Frequência de palavras](aula-100/README.md) |
 
 As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.
