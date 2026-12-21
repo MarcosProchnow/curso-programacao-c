@@ -77,5 +77,27 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 57 | [.gitignore, restaurar e reverter](aula-57/README.md) |
 | 58 | [Exercício 11: agenda de contatos persistente](aula-58/README.md) |
 | 59 | [Exercício 12: controle de estoque em módulos](aula-59/README.md) |
+| 60 | [Endereços e ponteiros](aula-60/README.md) |
+| 61 | [Ponteiros como parâmetros](aula-61/README.md) |
+| 62 | [Arrays e ponteiros](aula-62/README.md) |
+| 63 | [const e void *](aula-63/README.md) |
+| 64 | [Tempo de vida: pilha e heap](aula-64/README.md) |
+| 65 | [malloc, calloc e free](aula-65/README.md) |
+| 66 | [realloc e vetor dinâmico](aula-66/README.md) |
+| 67 | [Investigar acessos inválidos](aula-67/README.md) |
+| 68 | [Investigar vazamentos](aula-68/README.md) |
+| 69 | [Comportamento indefinido](aula-69/README.md) |
+| 70 | [Exercício 13: vetor dinâmico próprio](aula-70/README.md) |
+| 71 | [Exercício 14: carregar arquivo de tamanho desconhecido](aula-71/README.md) |
+| 72 | [Recursão: caso base e pilha de chamadas](aula-72/README.md) |
+| 73 | [Busca linear e noção de custo](aula-73/README.md) |
+| 74 | [Busca binária](aula-74/README.md) |
+| 75 | [Notação O na prática](aula-75/README.md) |
+| 76 | [Ordenação por seleção e inserção](aula-76/README.md) |
+| 77 | [Merge sort](aula-77/README.md) |
+| 78 | [Ponteiro para função e o comparador](aula-78/README.md) |
+| 79 | [Quick sort e qsort](aula-79/README.md) |
+| 80 | [Exercício 15: potência rápida (extensão: Torre de Hanói)](aula-80/README.md) |
+| 81 | [Exercício 16: ranking com busca e ordenação](aula-81/README.md) |
 
 As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.

@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar e executar",
+      "type": "shell",
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "command": "clang -std=c17 -Wall -Wextra -Wpedantic -g ${fileBasename} -o ${fileBasenameNoExtension} && ./${fileBasenameNoExtension} || true",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": false,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": [
+        {
+          "base": "$gcc",
+          "fileLocation": [
+            "relative",
+            "${fileDirname}"
+          ]
+        }
+      ]
+    }
+  ]
+}
