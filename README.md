@@ -99,5 +99,13 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 79 | [Quick sort e qsort](aula-79/README.md) |
 | 80 | [Exercício 15: potência rápida (extensão: Torre de Hanói)](aula-80/README.md) |
 | 81 | [Exercício 16: ranking com busca e ordenação](aula-81/README.md) |
+| 82 | [Interface e implementação](aula-82/README.md) |
+| 83 | [Lista encadeada: inserir e percorrer](aula-83/README.md) |
+| 84 | [Lista encadeada: remover e liberar](aula-84/README.md) |
+| 85 | [Pilha com vetor e com lista](aula-85/README.md) |
+| 86 | [Fila e fila circular](aula-86/README.md) |
+| 87 | [Vetor ou lista: como escolher](aula-87/README.md) |
+| 88 | [Exercício 17: desfazer e refazer](aula-88/README.md) |
+| 89 | [Exercício 18: simulador de atendimento](aula-89/README.md) |
 
 As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.
