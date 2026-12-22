@@ -1,6 +1,8 @@
 # Exercício 24: Projeto final, etapa 3: persistência, testes e documentação
 
-Última etapa. O cadastro (etapa 1) e o atendimento (etapa 2) já funcionam. Falta juntá-los em um **sistema** que **grava em arquivo e recarrega sem perda**, e deixar o projeto pronto para outra pessoa usar. Implemente em `sistema.c` as funções de `sistema.h`. Os arquivos `chamado.*`, `cadastro.*`, `atendimento.*` (as etapas 1 e 2, prontas), `sistema.h`, `main.c` e `testes.c` não devem mudar.
+Última etapa. O cadastro (etapa 1) e o atendimento (etapa 2) já funcionam. Falta juntá-los em um **sistema** que **grava em arquivo e recarrega sem perda**, e deixar o projeto pronto para outra pessoa usar. Implemente em `sistema.c` as funções de `sistema.h`. Os arquivos `chamado.*`, `cadastro.h`, `atendimento.h`, `sistema.h`, `main.c` e `testes.c` não devem mudar.
+
+**Antes de compilar:** esta etapa usa o `cadastro.c` da etapa 1 e o `atendimento.c` da etapa 2. Se eles não estiverem nesta pasta, copie para cá os seus, dos exercícios 22 e 23. Se você não fez essas etapas, pegue os arquivos em `livro/gabarito/22` e `livro/gabarito/23`, no repositório do curso.
 
 ## Contrato
 

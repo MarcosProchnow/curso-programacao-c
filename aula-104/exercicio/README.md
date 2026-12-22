@@ -1,6 +1,8 @@
 # Exercício 23: Projeto final, etapa 2: atendimento por prioridade
 
-Na etapa 1 você fez o cadastro. Agora nasce o **atendimento**: a fila de espera, em que o chamado mais urgente sai primeiro, e o **histórico** de quem já foi atendido. Implemente em `atendimento.c` as funções declaradas em `atendimento.h`. Os arquivos `chamado.h`, `chamado.c`, `cadastro.h`, `cadastro.c` (a etapa 1, pronta), `atendimento.h` e os testes `testes.c` não devem mudar.
+Na etapa 1 você fez o cadastro. Agora nasce o **atendimento**: a fila de espera, em que o chamado mais urgente sai primeiro, e o **histórico** de quem já foi atendido. Implemente em `atendimento.c` as funções declaradas em `atendimento.h`. Os arquivos `chamado.h`, `chamado.c`, `cadastro.h`, `atendimento.h` e os testes `testes.c` não devem mudar.
+
+**Antes de compilar:** esta etapa usa o `cadastro.c` da etapa 1. Se ele não estiver nesta pasta, copie para cá o seu, do exercício 22. Se você não fez a etapa 1, pegue o arquivo em `livro/gabarito/22`, no repositório do curso.
 
 ## Contrato
 
