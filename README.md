@@ -122,4 +122,15 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 104 | [Exercício 23: Projeto final, atendimento por prioridade](aula-104/README.md) |
 | 105 | [Exercício 24: Projeto final, persistência e testes](aula-105/README.md) |
 
+## Aulas extras
+
+| Extra | Assunto |
+|---|---|
+| 1 | [Argumentos da linha de comando](aulas-extras/extra-01/README.md) |
+| 2 | [strtok e o campo vazio](aulas-extras/extra-02/README.md) |
+| 3 | [union e operador condicional](aulas-extras/extra-03/README.md) |
+| 4 | [Operadores bit a bit](aulas-extras/extra-04/README.md) |
+| 5 | [Falha de segmentação: como achar a linha](aulas-extras/extra-05/README.md) |
+| 6 | [Instalando no Windows com WSL](aulas-extras/extra-06/README.md) |
+
 As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.
