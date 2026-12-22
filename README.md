@@ -9,6 +9,10 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 2. Se travar, compare com a pasta da aula neste repositório.
 3. Faça os exercícios antes de ver a correção.
 
+## Livro
+
+Os programas do livro **Programação em C do Zero** e o caminho para os testes de cada exercício estão em [`livro/`](livro/README.md).
+
 ## Ferramentas
 
 - Compilador `clang` com `-std=c17 -Wall -Wextra -Wpedantic -g`.
@@ -133,4 +137,4 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 5 | [Falha de segmentação: como achar a linha](aulas-extras/extra-05/README.md) |
 | 6 | [Instalando no Windows com WSL](aulas-extras/extra-06/README.md) |
 
-As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.
+As aulas de correção dos exercícios ficam só na Udemy. O código das soluções está em [`livro/gabarito`](livro/README.md#gabarito). Este repositório cresce a cada aula publicada.

@@ -1,0 +1,13 @@
+# executáveis e arquivos criados pelos programas
+*
+!*/
+!*.c
+!*.h
+!*.md
+!testar.sh
+!Makefile
+!LICENSE
+!.gitignore
+._*
+.DS_Store
+*.dSYM/
