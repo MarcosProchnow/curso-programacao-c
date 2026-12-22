@@ -54,6 +54,10 @@ Os testes seguem o enunciado da pasta, que é mais detalhado que o do livro. Ate
 - **Exercício 1:** use primeiro os dados do enunciado da pasta. Depois que o teste passar, troque pelos seus.
 - **Exercícios 23 e 24:** eles continuam o 22. Antes de compilar, copie os seus arquivos para a pasta `exercicio`: no 23, o `cadastro.c`; no 24, o `cadastro.c` e o `atendimento.c`. Se não fez as etapas anteriores, pegue esses arquivos no gabarito.
 
+## Desafios rápidos
+
+Os desafios do fim de cada capítulo não têm testes. O código das respostas está na pasta [`desafios/`](desafios).
+
 ## Gabarito
 
 A pasta [`gabarito/`](gabarito) traz uma solução para cada exercício, na subpasta com o número dele. Ela é uma das respostas possíveis. Tente resolver antes, rode os testes e só então compare. O livro explica as decisões de cada solução.
@@ -203,25 +207,21 @@ bash livro/gabarito/testar.sh .
 | [`uniao.c`](apendice/uniao.c) | union |  |
 | [`formatos.c`](apendice/formatos.c) | Formatos de printf e scanf |  |
 
-### Respostas dos exercícios
+### Respostas dos desafios rápidos
 
 | Arquivo | Seção | Digite |
 |---|---|---|
-
-### Glossário
-
-| Arquivo | Seção | Digite |
-|---|---|---|
-
-### Leituras recomendadas
-
-| Arquivo | Seção | Digite |
-|---|---|---|
-
-### Sobre o autor
-
-| Arquivo | Seção | Digite |
-|---|---|---|
+| [`tres_linhas.c`](desafios/tres_linhas.c) | Desafios do capítulo 1 |  |
+| [`previsao.c`](desafios/previsao.c) | Desafios do capítulo 2 |  |
+| [`notas.c`](desafios/notas.c) | Desafios do capítulo 2 | `187` |
+| [`tabuada.c`](desafios/tabuada.c) | Desafios do capítulo 3 | `7` |
+| [`pares.c`](desafios/pares.c) | Desafios do capítulo 3 |  |
+| [`maior_digitos.c`](desafios/maior_digitos.c) | Desafios do capítulo 4 |  |
+| [`inverter.c`](desafios/inverter.c) | Desafios do capítulo 5 |  |
+| [`produto_linhas.c`](desafios/produto_linhas.c) | Desafios do capítulo 6 |  |
+| [`unir.c`](desafios/unir.c) | Desafios do capítulo 7 |  |
+| [`algarismos.c`](desafios/algarismos.c) | Desafios do capítulo 8 |  |
+| [`inverter_lista.c`](desafios/inverter_lista.c) | Desafios do capítulo 9 |  |
 
 ## Licença
 
