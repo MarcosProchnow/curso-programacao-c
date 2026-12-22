@@ -118,5 +118,8 @@ os enunciados e os testes dos exercícios, para você consultar sem precisar dig
 | 98 | [Exercício 19: Árvore de pastas](aula-98/README.md) |
 | 99 | [Exercício 20: Triagem por prioridade](aula-99/README.md) |
 | 100 | [Exercício 21: Frequência de palavras](aula-100/README.md) |
+| 103 | [Exercício 22: Projeto final, cadastro e busca](aula-103/README.md) |
+| 104 | [Exercício 23: Projeto final, atendimento por prioridade](aula-104/README.md) |
+| 105 | [Exercício 24: Projeto final, persistência e testes](aula-105/README.md) |
 
 As aulas de correção dos exercícios e as soluções completas ficam só na Udemy. Este repositório cresce a cada aula publicada.

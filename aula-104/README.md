@@ -1,0 +1,11 @@
+# Aula 104: Exercício 23: Projeto final, atendimento por prioridade
+
+## Exercício
+
+O enunciado, o arquivo inicial e os testes estão em [`exercicio/`](exercicio/README.md). Tente resolver sozinho antes de ver a correção, que está na Udemy.
+
+Antes de compilar, copie para a pasta `exercicio/` o seu `cadastro.c` das etapas anteriores. Esses arquivos são resolução de exercício e por isso não estão neste repositório.
+
+## Compilar e executar
+
+Abra a pasta no VS Code, abra o arquivo `.c` e use `Ctrl+Shift+B`: a tarefa em `.vscode/tasks.json` compila com `-std=c17 -Wall -Wextra -Wpedantic -g` e executa o programa.
