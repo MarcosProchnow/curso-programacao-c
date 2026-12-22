@@ -72,6 +72,7 @@ static bool contar(Contador *c, const char *palavra) {
         if (no == NULL) {
             return false;
         }
+        /* quem chama contar já conferiu o tamanho */
         strcpy(no->palavra, palavra);
         no->contagem = 0;
         size_t i = balde_de(palavra);

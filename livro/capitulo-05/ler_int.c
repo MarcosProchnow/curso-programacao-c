@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* 1: leu; 0: linha inválida; EOF: fim da entrada */
+/* 1: leu; 0: linha inválida; EOF: fim ou erro de leitura */
 int ler_int(int *saida) {
     char linha[32];
     if (fgets(linha, sizeof linha, stdin) == NULL) {

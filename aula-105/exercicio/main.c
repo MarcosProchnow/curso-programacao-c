@@ -1,10 +1,14 @@
 #include <errno.h>
+#include <limits.h>
+#include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "sistema.h"
 
 #define ARQUIVO "chamados.txt"
+#define COPIA "chamados.defeitos.txt"
 
 static void mostrar(const Chamado *c, void *contexto)
 {
@@ -25,6 +29,100 @@ static void ajuda(void)
            PRIORIDADE_MAX);
 }
 
+/* Le uma linha inteira. 1: leu; 0: nao coube em tam bytes ou tem byte nulo, e foi descartada; EOF: fim da entrada. */
+static int ler_linha(char *linha, size_t tam)
+{
+    size_t n = 0;
+    bool coube = true;
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF)
+    {
+        if (c != '\0' && n + 1 < tam)
+        {
+            linha[n++] = (char)c;
+        }
+        else
+        {
+            coube = false;
+        }
+    }
+    linha[n] = '\0';
+    if (c == EOF && n == 0 && coube)
+    {
+        return EOF;
+    }
+    return coube;
+}
+
+/* Le um int no comeco de texto e pula os espacos seguintes. Devolve onde parou, ou NULL se nao for um int. */
+static const char *ler_numero(const char *texto, int *saida)
+{
+    char *fim;
+    errno = 0;
+    long n = strtol(texto, &fim, 10);
+    if (fim == texto || (*fim != ' ' && *fim != '\0') || errno == ERANGE || n < INT_MIN || n > INT_MAX)
+    {
+        return NULL;
+    }
+    *saida = (int)n;
+    return fim + strspn(fim, " ");
+}
+
+/* Trata "novo NUMERO PRIORIDADE TITULO"; texto comeca no numero. Recusa em vez de cortar. */
+static void abrir(Sistema *s, const char *texto)
+{
+    Chamado c;
+    const char *p = ler_numero(texto, &c.numero);
+    if (p != NULL)
+    {
+        p = ler_numero(p, &c.prioridade);
+    }
+    if (p == NULL)
+    {
+        printf("Numero invalido. Use: novo NUMERO PRIORIDADE TITULO\n");
+        return;
+    }
+    int tam = snprintf(c.titulo, sizeof c.titulo, "%s", p);
+    if (tam < 0 || (size_t)tam >= sizeof c.titulo)
+    {
+        printf("Titulo longo demais: o limite e %zu bytes.\n", sizeof c.titulo - 1);
+        return;
+    }
+    if (sistema_abrir(s, &c))
+    {
+        printf("Chamado %d aberto.\n", c.numero);
+    }
+    else
+    {
+        printf("Chamado %d recusado (invalido ou numero repetido).\n", c.numero);
+    }
+}
+
+/* Acrescenta o conteudo de ARQUIVO ao fim de COPIA, para as linhas ignoradas nao se perderem. */
+static bool guardar_copia(void)
+{
+    FILE *origem = fopen(ARQUIVO, "rb");
+    if (origem == NULL)
+    {
+        return false;
+    }
+    FILE *copia = fopen(COPIA, "ab");
+    if (copia == NULL)
+    {
+        fclose(origem);
+        return false;
+    }
+    int c;
+    while ((c = getc(origem)) != EOF)
+    {
+        putc(c, copia);
+    }
+    putc('\n', copia);
+    bool ok = !ferror(origem) && !ferror(copia);
+    fclose(origem);
+    return fclose(copia) == 0 && ok;
+}
+
 int main(void)
 {
     Sistema *s = sistema_criar();
@@ -38,8 +136,18 @@ int main(void)
     errno = 0;
     if (sistema_carregar(s, ARQUIVO, stderr, &ignoradas))
     {
-        printf("Carregado de " ARQUIVO ": %zu esperando, %zu atendidos", sistema_esperando(s), sistema_atendidos(s));
-        printf(ignoradas > 0 ? " (%zu linhas ignoradas).\n" : ".\n", ignoradas);
+        printf("Carregado de " ARQUIVO ". Esperando: %zu. Atendidos: %zu.\n", sistema_esperando(s), sistema_atendidos(s));
+        if (ignoradas > 0)
+        {
+            /* Ao salvar, as linhas ignoradas somem de ARQUIVO: sem uma copia, sair aqui. */
+            if (!guardar_copia())
+            {
+                fprintf(stderr, "Nao consegui guardar uma copia de " ARQUIVO " em " COPIA ".\n");
+                sistema_liberar(s);
+                return 1;
+            }
+            printf("Linhas ignoradas: %zu.\nCopia do arquivo original em " COPIA ".\n", ignoradas);
+        }
     }
     else if (errno != ENOENT)
     {
@@ -54,29 +162,36 @@ int main(void)
     }
     ajuda();
 
-    char linha[128];
+    char linha[256];
+    bool salvou = false;
     for (;;)
     {
         printf("> ");
-        if (fgets(linha, sizeof linha, stdin) == NULL)
+        int lida = ler_linha(linha, sizeof linha);
+        if (lida == EOF)
         {
             break;
         }
-        linha[strcspn(linha, "\n")] = '\0';
+        if (lida == 0)
+        {
+            printf("Linha longa demais ou com byte nulo: nada foi feito.\n");
+            continue;
+        }
 
         Chamado c;
         int numero;
-        int prioridade;
-        char titulo[TITULO_MAX];
-        if (sscanf(linha, "novo %d %d %47[^\n]", &numero, &prioridade, titulo) == 3)
+        if (strncmp(linha, "novo ", 5) == 0)
         {
-            c.numero = numero;
-            c.prioridade = prioridade;
-            strcpy(c.titulo, titulo);
-            printf(sistema_abrir(s, &c) ? "Chamado %d aberto.\n" : "Chamado %d recusado (invalido ou numero repetido).\n", numero);
+            abrir(s, linha + 5);
         }
-        else if (sscanf(linha, "buscar %d", &numero) == 1)
+        else if (strncmp(linha, "buscar ", 7) == 0)
         {
+            const char *resto = ler_numero(linha + 7, &numero);
+            if (resto == NULL || *resto != '\0')
+            {
+                printf("Numero invalido. Use: buscar NUMERO\n");
+                continue;
+            }
             const Chamado *achado = sistema_buscar(s, numero);
             if (achado != NULL)
             {
@@ -115,7 +230,13 @@ int main(void)
         }
         else if (strcmp(linha, "sair") == 0)
         {
-            break;
+            salvou = sistema_salvar(s, ARQUIVO);
+            if (salvou)
+            {
+                break;
+            }
+            printf("Nao consegui salvar, e o programa continua aberto.\n"
+                   "Tente de novo, ou tecle Ctrl+D para sair sem salvar.\n");
         }
         else if (linha[0] != '\0')
         {
@@ -123,10 +244,15 @@ int main(void)
         }
     }
 
-    if (!sistema_salvar(s, ARQUIVO))
+    if (!salvou)
+    {
+        /* a entrada acabou sem o comando sair */
+        salvou = sistema_salvar(s, ARQUIVO);
+    }
+    if (!salvou)
     {
         fprintf(stderr, "Nao consegui salvar em " ARQUIVO ".\n");
     }
     sistema_liberar(s);
-    return 0;
+    return salvou ? 0 : 1;
 }

@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdlib.h>
 #include "pilha.h"
 
@@ -23,6 +24,10 @@ Pilha *pilha_criar(void) {
 
 int pilha_empilhar(Pilha *p, int valor) {
     if (p->usados == p->capacidade) {
+        /* a conta abaixo precisa caber em um size_t */
+        if (p->capacidade > SIZE_MAX / 2 / sizeof *p->dados) {
+            return 0;
+        }
         size_t nova = 2 * p->capacidade;
         int *maior = realloc(p->dados,
                              nova * sizeof *maior);

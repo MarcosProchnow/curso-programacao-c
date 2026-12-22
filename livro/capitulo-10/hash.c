@@ -43,10 +43,10 @@ int contar(Par *tabela[], const char *chave) {
 int main(void) {
     Par *tabela[TAM] = {NULL};
     const char *palavras[] = {
-        "rede", "disco", "rede", "senha", "rede"
+        "rede", "disco", "email", "rede", "senha", "rede"
     };
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 6; i++) {
         if (!contar(tabela, palavras[i])) {
             printf("não contada: %s\n", palavras[i]);
         }
