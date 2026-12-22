@@ -1,0 +1,56 @@
+name: Testes do livro
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Ubuntu com ${{ matrix.compilador }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        compilador: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Instalar o Valgrind
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q valgrind
+
+      # Os Makefiles chamam clang. Para testar com o GCC, esse nome passa a apontar para ele.
+      - name: Escolher o compilador
+        run: |
+          if [ "${{ matrix.compilador }}" = gcc ]; then
+            mkdir -p "$RUNNER_TEMP/bin"
+            ln -s "$(command -v gcc)" "$RUNNER_TEMP/bin/clang"
+            echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Versões
+        run: |
+          clang --version
+          valgrind --version
+
+      - name: Programas do livro, com os sanitizadores
+        if: always()
+        run: python3 .github/testar_programas.py ${{ matrix.compilador }}
+
+      - name: Programas do livro, com o Valgrind
+        if: always()
+        run: python3 .github/testar_programas.py ${{ matrix.compilador }} valgrind
+
+      - name: Módulo contador, com make test
+        if: always()
+        run: make -C livro/capitulo-06/contador test
+
+      - name: Os 24 exercícios, com as respostas do livro
+        if: always()
+        run: bash livro/gabarito/testar.sh .
