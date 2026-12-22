@@ -1,3 +1,4 @@
+#include <errno.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -34,10 +35,18 @@ int main(void)
     }
 
     size_t ignoradas = 0;
+    errno = 0;
     if (sistema_carregar(s, ARQUIVO, stderr, &ignoradas))
     {
         printf("Carregado de " ARQUIVO ": %zu esperando, %zu atendidos", sistema_esperando(s), sistema_atendidos(s));
         printf(ignoradas > 0 ? " (%zu linhas ignoradas).\n" : ".\n", ignoradas);
+    }
+    else if (errno != ENOENT)
+    {
+        /* O arquivo existe, mas nao foi carregado: sair aqui, para nao gravar por cima dele. */
+        perror("Nao consegui carregar " ARQUIVO);
+        sistema_liberar(s);
+        return 1;
     }
     else
     {

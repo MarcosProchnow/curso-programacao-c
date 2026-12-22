@@ -53,7 +53,9 @@ bool sistema_salvar(const Sistema *s, const char *caminho);
  * foi carregado e linha 'A' depois de uma linha 'E'.
  * Para cada linha ignorada escreve em 'erros' (se nao for NULL): "linha N ignorada: motivo". Se 'ignoradas' nao
  * for NULL, recebe quantas linhas foram ignoradas. Um arquivo vazio carrega zero chamados.
- * Devolve false se o arquivo nao abrir, se o sistema nao estiver vazio ou se faltar memoria.
+ * Devolve false se o arquivo nao abrir, se der erro de leitura (confira com ferror antes do fclose), se o sistema
+ * nao estiver vazio ou se faltar memoria. Se o arquivo nao abrir, deixe errno como fopen deixou: main so comeca
+ * vazio quando errno e ENOENT (arquivo ausente).
  */
 bool sistema_carregar(Sistema *s, const char *caminho, FILE *erros, size_t *ignoradas);
 
