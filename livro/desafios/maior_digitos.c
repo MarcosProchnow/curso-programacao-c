@@ -15,7 +15,7 @@ int maior_de_tres(int a, int b, int c) {
 int digitos(int n) {
     int total = 1;
     while (n >= 10) {
-        n /= 10;
+        n = n / 10;
         total++;
     }
     return total;

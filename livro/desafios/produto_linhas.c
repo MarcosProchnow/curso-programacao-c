@@ -42,12 +42,12 @@ int main(void) {
                    {"cabo", 1550}};
     printf("mais caro: %s\n", v[mais_caro(v, 3)].nome);
 
-    FILE *f = fopen("linhas.txt", "w");
+    FILE *f = fopen("linhas.txt", "wx");
     if (f == NULL) {
         return 1;
     }
-    fprintf(f, "um\ndois\ntrês");   /* sem \n no fim */
-    if (fclose(f) != 0) {
+    int escritos = fprintf(f, "um\ndois\ntrês");
+    if (fclose(f) != 0 || escritos < 0) {
         return 1;
     }
     printf("linhas: %ld\n", contar_linhas("linhas.txt"));
